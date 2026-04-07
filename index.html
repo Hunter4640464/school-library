@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرسة الثروات الوطنية الخاصة - المكتبة الإلكترونية</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f172a;
+      --border: #e2e8f0;
+      --soft: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 0;
+    }
+    .brand h1 { margin: 0; font-size: 1.4rem; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .hero {
+      padding: 56px 0 28px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.35fr .95fr; gap: 24px; align-items: stretch;
+    }
+    .hero-card, .panel {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+    }
+    .hero-card h2 { margin: 0 0 12px; font-size: 2.5rem; line-height: 1.25; }
+    .hero-card p { margin: 0; color: #e2e8f0; font-size: 1.06rem; }
+    .search-box {
+      margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .search-box input, .panel input, .panel select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      outline: none;
+      font-size: .98rem;
+    }
+    .search-box input { flex: 1; min-width: 240px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px;
+    }
+    .stat {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 16px;
+    }
+    .stat strong { display: block; font-size: 1.8rem; }
+    .panel h3 { margin-top: 0; font-size: 1.35rem; }
+    .panel p { color: #e2e8f0; margin-top: 0; }
+    .panel form { display: grid; gap: 12px; }
+    section { padding: 16px 0 6px; }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px;
+    }
+    .section-head h3 { margin: 0; font-size: 1.6rem; }
+    .cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(15,23,42,.04);
+    }
+    .card .icon { font-size: 2rem; margin-bottom: 10px; }
+    .card h4 { margin: 0 0 6px; font-size: 1.16rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .materials {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .tag {
+      background: var(--soft);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: .86rem;
+      color: var(--muted);
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .features {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px;
+    }
+    .list-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    .list-item {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .quick-links { display: grid; gap: 12px; }
+    .footer {
+      margin-top: 24px; padding: 28px 0 42px; border-top: 1px solid var(--border); color: var(--muted);
+    }
+    .footer-grid {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .notice {
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 14px 16px;
+      border-radius: 18px;
+      margin-top: 14px;
+      font-size: .95rem;
+    }
+    @media (max-width: 980px) {
+      .hero-grid, .features, .cards, .materials, .list-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .hero-card h2 { font-size: 2rem; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <h1>مدرسة الثروات الوطنية الخاصة</h1>
+        <p>المكتبة الإلكترونية - موقع داخلي جاهز للمدرسة</p>
+      </div>
+      <div class="nav-links">
+        <a href="#home" class="btn">الرئيسية</a>
+        <a href="#library" class="btn">المكتبة</a>
+        <a href="#services" class="btn">الخدمات</a>
+        <a href="#contact" class="btn primary">دخول النظام</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container hero">
+    <div class="hero-grid">
+      <div class="hero-card">
+        <h2>موقع جاهز للمكتبة الإلكترونية<br>باسم مدرسة الثروات الوطنية الخاصة</h2>
+        <p>
+          صفحة ويب عربية متجاوبة، مناسبة لتكون بوابة داخلية للطلاب والمعلمين والإدارة، وتعرض الكتب والقصص والمصادر التعليمية بشكل واضح ومنظم.
+        </p>
+        <div class="search-box">
+          <input type="text" placeholder="ابحث عن كتاب، مادة، صف أو مؤلف...">
+          <button class="btn primary">بحث</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>451</strong><span>عدد المواد</span></div>
+          <div class="stat"><strong>1,240</strong><span>عدد الطلاب</span></div>
+          <div class="stat"><strong>62</strong><span>مواد جديدة</span></div>
+          <div class="stat"><strong>24/7</strong><span>وصول داخلي</span></div>
+        </div>
+      </div>
+
+      <aside class="panel" id="contact">
+        <h3>تسجيل الدخول</h3>
+        <p>نموذج واجهة جاهز يمكن ربطه لاحقًا بقاعدة بيانات المدرسة.</p>
+        <form onsubmit="event.preventDefault(); alert('هذه نسخة واجهة جاهزة للنشر.');">
+          <input type="text" placeholder="اسم المستخدم">
+          <input type="password" placeholder="كلمة المرور">
+          <select>
+            <option>طالب</option>
+            <option>معلم</option>
+            <option>إدارة</option>
+          </select>
+          <button class="btn primary" type="submit">دخول النظام</button>
+        </form>
+        <div class="notice">هذا الموقع جاهز كواجهة ويب، ويمكن رفعه مباشرة على الاستضافة وربطه لاحقًا بالدومين وقاعدة البيانات.</div>
+      </aside>
+    </div>
+  </main>
+
+  <section id="library">
+    <div class="container">
+      <div class="section-head">
+        <h3>أقسام المكتبة</h3>
+        <button class="btn">عرض جميع الأقسام</button>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">📚</div>
+          <h4>القصص</h4>
+          <p>قصص تعليمية وترفيهية مناسبة للمراحل المختلفة.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📝</div>
+          <h4>اللغة العربية</h4>
+          <p>كتب القراءة، الأنشطة، والملفات الإثرائية.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔬</div>
+          <h4>العلوم</h4>
+          <p>محتوى علمي مبسط ومواد داعمة للمناهج الدراسية.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h3>أحدث المواد</h3>
+        <button class="btn">فرز حسب الصف</button>
+      </div>
+      <div class="materials">
+        <article class="card">
+          <h4>قصص الأنبياء للأطفال</h4>
+          <p>المكتبة المدرسية</p>
+          <div class="tag-row">
+            <span class="tag">PDF</span>
+            <span class="tag">القصص</span>
+            <span class="tag">المرحلة الابتدائية</span>
+          </div>
+          <div class="actions">
+            <button class="btn primary">فتح المادة</button>
+            <button class="btn">إضافة للمفضلة</button>
+          </div>
+        </article>
+        <article class="card">
+          <h4>اكتشف عالم العلوم</h4>
+          <p>قسم العلوم</p>
+          <div class="tag-row">
+            <span class="tag">PDF</span>
+            <span class="tag">العلوم</span>
+            <span class="tag">المرحلة الابتدائية</span>
+          </div>
+          <div class="actions">
+            <button class="btn primary">فتح المادة</button>
+            <button class="btn">إضافة للمفضلة</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container features">
+      <div class="card">
+        <h3 style="margin-top:0; font-size:1.5rem;">خدمات النظام</h3>
+        <div class="list-grid">
+          <div class="list-item">فهرسة الكتب حسب المادة والصف</div>
+          <div class="list-item">واجهة دخول للطلاب والمعلمين</div>
+          <div class="list-item">عرض PDF والوسائط التعليمية</div>
+          <div class="list-item">تصميم متجاوب للجوال والكمبيوتر</div>
+          <div class="list-item">قابل للربط بقاعدة بيانات</div>
+          <div class="list-item">جاهز للتعديل باسم المدرسة</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0; font-size:1.5rem;">روابط سريعة</h3>
+        <div class="quick-links">
+          <a class="btn" href="#home">بوابة المدرسة</a>
+          <a class="btn" href="#library">المواد التعليمية</a>
+          <a class="btn" href="#services">خدمات المكتبة</a>
+          <a class="btn primary" href="#contact">تسجيل الدخول</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>© 2026 مدرسة الثروات الوطنية الخاصة - المكتبة الإلكترونية</div>
+      <div>موقع ويب داخلي جاهز للرفع على الاستضافة وربطه بالدومين</div>
+    </div>
+  </footer>
+</body>
+</html>
